@@ -1,0 +1,13 @@
+slot: 9
+ssh: ssh -p 39331 root@pwpfx-172-134-219-212.run.pinggy-free.link
+host: pwpfx-172-134-219-212.run.pinggy-free.link
+port: 39331
+user: root
+password: 253df3369ece6e7f
+run_id: 50455074076
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:32:09Z
