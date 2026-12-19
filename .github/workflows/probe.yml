@@ -1,0 +1,26 @@
+name: probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e
+          out=/tmp/out.txt
+          : > $out
+          for hp in tmate.io:22 bore.pub:7835 serveo.net:22 a.pinggy.io:443 localhost.run:22 0.tcp.ngrok.io:443; do
+            h=${hp%:*}; p=${hp#*:}
+            if timeout 6 bash -c "exec 3<>/dev/tcp/$h/$p" 2>/dev/null; then echo "$hp OK" >> $out; else echo "$hp FAIL" >> $out; fi
+          done
+          cat $out
+          git config user.name actions-runner
+          git config user.email actions-runner@users.noreply.github.com
+          git checkout -B probe-status
+          cp $out probe.txt
+          git add probe.txt
+          git commit -qm probe
+          git push -f origin probe-status
