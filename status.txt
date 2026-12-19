@@ -1,0 +1,10 @@
+ssh: 
+url: https://figure-host-asin-dated.trycloudflare.com
+user: vm
+pass: afcb0292a347b28f15415241
+run_id: 50453382078
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+started_utc: 2026-12-19T06:20:09Z
