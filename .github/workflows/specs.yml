@@ -1,0 +1,17 @@
+name: specs
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+jobs:
+  x64:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "repo_private=${{ github.event.repository.private }}"
+          echo "runner=${{ runner.name }} ${{ runner.os }} ${{ runner.arch }}"
+          echo "nproc=$(nproc)"
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          free -m
+          grep MemTotal /proc/meminfo
+          cat /sys/fs/cgroup/memory.max 2>/dev/null || true
