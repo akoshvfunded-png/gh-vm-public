@@ -1,0 +1,13 @@
+slot: 12
+ssh: ssh -p 34429 root@gwofc-13-71-229-241.run.pinggy-free.link
+host: gwofc-13-71-229-241.run.pinggy-free.link
+port: 34429
+user: root
+password: 4405b2efcd97467b
+run_id: 50455073892
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:28:26Z
