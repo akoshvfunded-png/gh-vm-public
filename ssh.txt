@@ -1,0 +1,13 @@
+slot: 4
+ssh: ssh -p 33275 root@bhuuf-172-177-73-50.run.pinggy-free.link
+host: bhuuf-172-177-73-50.run.pinggy-free.link
+port: 33275
+user: root
+password: f939ba4ad58f115b
+run_id: 50454754410
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:31:31Z
