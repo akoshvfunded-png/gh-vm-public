@@ -1,0 +1,13 @@
+slot: 17
+ssh: ssh -p 41035 root@xzczo-172-212-171-145.run.pinggy-free.link
+host: xzczo-172-212-171-145.run.pinggy-free.link
+port: 41035
+user: root
+password: 95cb4f83a22ebad4
+run_id: 50455074043
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:34:57Z
