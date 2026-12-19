@@ -1,0 +1,13 @@
+slot: 13
+ssh: ssh -p 33691 root@sjkeu-128-85-152-197.run.pinggy-free.link
+host: sjkeu-128-85-152-197.run.pinggy-free.link
+port: 33691
+user: root
+password: e49248fb01f725b4
+run_id: 50455073936
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:34:55Z
