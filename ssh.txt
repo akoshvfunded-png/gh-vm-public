@@ -1,0 +1,13 @@
+slot: 14
+ssh: ssh -p 42211 root@utpfq-20-161-189-50.run.pinggy-free.link
+host: utpfq-20-161-189-50.run.pinggy-free.link
+port: 42211
+user: root
+password: ec23759ef11705f2
+run_id: 50455073885
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:28:24Z
