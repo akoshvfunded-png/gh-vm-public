@@ -1,0 +1,13 @@
+slot: 7
+ssh: ssh -p 42975 root@qqjjx-20-83-204-182.run.pinggy-free.link
+host: qqjjx-20-83-204-182.run.pinggy-free.link
+port: 42975
+user: root
+password: 4faac445c49074ee
+run_id: 50455073940
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:34:58Z
