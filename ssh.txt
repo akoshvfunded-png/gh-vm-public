@@ -1,0 +1,13 @@
+slot: 8
+ssh: ssh -p 37913 root@vozxc-13-86-110-178.run.pinggy-free.link
+host: vozxc-13-86-110-178.run.pinggy-free.link
+port: 37913
+user: root
+password: 6609c59412782785
+run_id: 50455074044
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:35:20Z
