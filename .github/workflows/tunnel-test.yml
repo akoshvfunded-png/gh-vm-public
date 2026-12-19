@@ -13,17 +13,16 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq openssh-server >/dev/null 2>&1
           sudo mkdir -p /run/sshd
           PASS="$(openssl rand -hex 8)"
-          echo "root:$PASS" | sudo chpasswd
-          sudo sed -i -E 's/^#?(PasswordAuthentication).*/\1 yes/; s/^#?(PermitRootLogin).*/\1 yes/' /etc/ssh/sshd_config
+          HASH="$(openssl passwd -6 "$PASS")"
+          sudo usermod -p "$HASH" root
+          echo "root:$PASS" | sudo chpasswd || true
+          printf 'PasswordAuthentication yes\nPermitRootLogin yes\nKbdInteractiveAuthentication no\n' | sudo tee /etc/ssh/sshd_config.d/00-vm.conf >/dev/null
           sudo /usr/sbin/sshd
           echo "sshd=$(pgrep -c sshd)"
+          timeout 135 bash -c 'exec 3<>/dev/tcp/127.0.0.1/22 && head -c 40 <&3'; echo
+          timeout 25 ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 443 -R0:localhost:22 tcp@free.pinggy.io </dev/null > /tmp/pg.log 2>&1
           echo "PASS=$PASS" > /tmp/out.txt
-          echo "--- serveo ---" >> /tmp/out.txt
-          timeout 15 ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -R 0:localhost:22 serveo.net </dev/null >> /tmp/out.txt 2>&1
-          echo "--- pinggy ---" >> /tmp/out.txt
-          timeout 15 ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -p 443 -R0:localhost:22 a.pinggy.io </dev/null >> /tmp/out.txt 2>&1
-          echo "--- lhr ---" >> /tmp/out.txt
-          timeout 15 ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -R 0:localhost:22 nokey@localhost.run </dev/null >> /tmp/out.txt 2>&1
+          cat /tmp/pg.log >> /tmp/out.txt
           cat /tmp/out.txt
           git config user.name actions-runner
           git config user.email actions-runner@users.noreply.github.com
