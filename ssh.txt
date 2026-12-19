@@ -1,0 +1,13 @@
+slot: 6
+ssh: ssh -p 41531 root@yjqqz-20-171-1-0.run.pinggy-free.link
+host: yjqqz-20-171-1-0.run.pinggy-free.link
+port: 41531
+user: root
+password: ef6a72ee5cb9df66
+run_id: 50455074030
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:31:52Z
