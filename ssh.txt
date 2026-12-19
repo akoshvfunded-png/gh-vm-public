@@ -1,0 +1,13 @@
+slot: 5
+ssh: ssh -p 36495 root@ydozp-52-234-2-83.run.pinggy-free.link
+host: ydozp-52-234-2-83.run.pinggy-free.link
+port: 36495
+user: root
+password: 274d9f449b1c8d2b
+run_id: 50455073907
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T08:28:44Z
