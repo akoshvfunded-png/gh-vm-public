@@ -1,0 +1,13 @@
+slot: 15
+ssh: ssh -p 45309 root@jehhc-74-179-63-194.run.pinggy-free.link
+host: jehhc-74-179-63-194.run.pinggy-free.link
+port: 45309
+user: root
+password: 08e36c7c0133d2ba
+run_id: 50455073997
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:35:16Z
