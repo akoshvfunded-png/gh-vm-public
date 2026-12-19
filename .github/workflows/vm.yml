@@ -1,0 +1,88 @@
+name: vm
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: vm
+  cancel-in-progress: true
+jobs:
+  vm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup tmate + web terminal
+        run: |
+          set -uo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tmate tmux tmux jq curl openssl
+
+          # --- tmate SSH (with retries) ---
+          SSH=""
+          for attempt in 1 2 3; do
+            pkill -f tmate || true
+            rm -f /tmp/tmate.sock
+            tmate -S /tmp/tmate.sock new-session -d
+            if timeout 30 tmate -S /tmp/tmate.sock wait tmate-ready; then
+              SSH="$(tmate -S /tmp/tmate.sock display -p '#{tmate_ssh}')"
+              [ -n "$SSH" ] && break
+            fi
+            echo "tmate attempt $attempt failed"
+          done
+          echo "tmate_ssh=[$SSH]"
+
+          # --- ttyd web terminal behind cloudflared quick tunnel ---
+          if ! command -v ttyd >/dev/null; then
+            curl -fsSL -o /tmp/ttyd https://github.com/tsl0922/ttyd/releases/latest/download/ttyd.x86_64
+            sudo install -m 755 /tmp/ttyd /usr/local/bin/ttyd
+          fi
+          if ! command -v cloudflared >/dev/null; then
+            curl -fsSL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+            sudo install -m 755 /tmp/cloudflared /usr/local/bin/cloudflared
+          fi
+          PASS="$(openssl rand -hex 12)"
+          echo "$PASS" > /tmp/vm.pass
+          nohup ttyd -i 127.0.0.1 -p 7681 -c "vm:$PASS" -W -t titleFixed="ubuntu vm" \
+            tmux new -As main >/tmp/ttyd.log 2>&1 &
+          sleep 2
+          nohup cloudflared tunnel --no-autoupdate --protocol http2 \
+            --url http://127.0.0.1:7681 >/tmp/cf.log 2>&1 &
+          URL=""
+          for _ in $(seq 1 90); do
+            URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf.log | head -1 || true)"
+            [ -n "$URL" ] && break
+            sleep 2
+          done
+          code="000"
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' -m 10 "$URL/" || true)"
+            [ "$code" = "401" ] && break
+            sleep 2
+          done
+          echo "tunnel=$URL http=$code"
+
+          {
+            echo "ssh: $SSH"
+            echo "url: $URL"
+            echo "user: vm"
+            echo "pass: $PASS"
+            echo "run_id: ${GITHUB_RUN_ID}"
+            echo "cpu: $(nproc) vcpu"
+            echo "mem: $(free -h | awk '/Mem:/{print $2}')"
+            echo "disk: $(df -h / | awk 'NR==2{print $2}')"
+            echo "os: $(lsb_release -ds 2>/dev/null || true)"
+            echo "started_utc: $(date -u +%FT%TZ)"
+          } > status.txt
+          cat status.txt
+          git config user.name "actions-runner"
+          git config user.email "actions-runner@users.noreply.github.com"
+          git checkout -B status
+          git add status.txt
+          git commit -qm "vm status"
+          git push -f origin status
+      - name: Keep alive
+        run: |
+          while true; do
+            pgrep -f 'cloudflared tunnel' >/dev/null || { echo "tunnel died"; exit 1; }
+            sleep 60
+          done
