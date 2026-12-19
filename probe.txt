@@ -1,0 +1,6 @@
+tmate.io:22 FAIL
+bore.pub:7835 FAIL
+serveo.net:22 OK
+a.pinggy.io:443 OK
+localhost.run:22 OK
+0.tcp.ngrok.io:443 FAIL
