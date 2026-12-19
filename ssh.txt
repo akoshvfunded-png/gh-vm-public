@@ -1,0 +1,12 @@
+ssh: ssh -p 43959 root@gfvmg-48-202-59-193.run.pinggy-free.link
+host: gfvmg-48-202-59-193.run.pinggy-free.link
+port: 43959
+user: root
+password: b0c2e25b1ed824b0
+run_id: 50454421692
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:28:03Z
