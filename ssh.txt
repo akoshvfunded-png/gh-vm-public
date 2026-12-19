@@ -1,0 +1,13 @@
+slot: 2
+ssh: ssh -p 37993 root@trpgl-48-211-212-213.run.pinggy-free.link
+host: trpgl-48-211-212-213.run.pinggy-free.link
+port: 37993
+user: root
+password: 8648876bf213b94e
+run_id: 50454754547
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:31:31Z
