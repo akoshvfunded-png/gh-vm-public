@@ -1,0 +1,13 @@
+slot: 18
+ssh: ssh -p 45139 root@hxsmg-52-155-46-242.run.pinggy-free.link
+host: hxsmg-52-155-46-242.run.pinggy-free.link
+port: 45139
+user: root
+password: 5b357c77beab5b12
+run_id: 50455073983
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:35:12Z
