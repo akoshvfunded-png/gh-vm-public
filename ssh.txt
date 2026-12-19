@@ -1,0 +1,13 @@
+slot: 16
+ssh: ssh -p 42781 root@dychs-52-176-124-176.run.pinggy-free.link
+host: dychs-52-176-124-176.run.pinggy-free.link
+port: 42781
+user: root
+password: e9c410dadf24eecd
+run_id: 50455074146
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T07:31:52Z
