@@ -1,0 +1,13 @@
+slot: 11
+ssh: ssh -p 42757 root@wdncm-172-212-169-155.run.pinggy-free.link
+host: wdncm-172-212-169-155.run.pinggy-free.link
+port: 42757
+user: root
+password: a93993ed47cabecf
+run_id: 50455073962
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T08:28:45Z
