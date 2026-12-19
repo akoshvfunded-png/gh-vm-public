@@ -1,0 +1,13 @@
+slot: 1
+ssh: ssh -p 43081 root@zlqmz-3-42-157-122.run.pinggy-free.link
+host: zlqmz-3-42-157-122.run.pinggy-free.link
+port: 43081
+user: root
+password: 7b56a3879e89fa33
+run_id: 50454754385
+cpu: 4 vcpu
+mem: 15Gi
+disk: 145G
+os: Ubuntu 26.04.1 LTS
+expires: ~60 min (pinggy free)
+started_utc: 2026-12-19T06:31:51Z
