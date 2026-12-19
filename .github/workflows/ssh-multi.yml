@@ -1,0 +1,80 @@
+name: ssh-multi
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "VM slot id (a-z0-9-)"
+        required: true
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  vm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup sshd + pinggy TCP tunnel
+        run: |
+          set -uo pipefail
+          SLOT="$(printf '%s' "${{ inputs.slot }}" | tr -cd 'a-zA-Z0-9_-')"
+          [ -n "$SLOT" ] || SLOT="${GITHUB_RUN_ID}"
+          echo "slot=$SLOT"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openssh-server
+          PASS="$(openssl rand -hex 8)"
+          HASH="$(openssl passwd -6 "$PASS")"
+          sudo usermod -p "$HASH" root
+          sudo usermod -p "$HASH" ubuntu || true
+          printf 'PasswordAuthentication yes\nPermitRootLogin yes\nKbdInteractiveAuthentication no\n' | sudo tee /etc/ssh/sshd_config.d/00-vm.conf >/dev/null
+          sudo mkdir -p /run/sshd
+          sudo systemctl stop ssh.socket 2>/dev/null || true
+          sudo systemctl restart ssh 2>/dev/null || sudo /usr/sbin/sshd
+          sleep 1
+          echo "sshd=$(pgrep -c sshd || true)"
+          (timeout 4 bash -c 'exec 3<>/dev/tcp/127.0.0.1/22 && head -c 40 <&3' || true); echo
+
+          nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            -o ServerAliveInterval=30 \
+            -p 443 -R0:localhost:22 tcp@free.pinggy.io \
+            </dev/null >/tmp/pinggy.log 2>&1 &
+          ADDR=""
+          for i in $(seq 1 40); do
+            ADDR="$(grep -oE 'tcp://[^ ]+' /tmp/pinggy.log | head -1 || true)"
+            [ -n "$ADDR" ] && break
+            sleep 2
+          done
+          echo "ADDR=$ADDR"
+          cat /tmp/pinggy.log
+          [ -n "$ADDR" ] || exit 1
+          HOSTPORT="${ADDR#tcp://}"
+          HOST="${HOSTPORT%:*}"
+          PORT="${HOSTPORT##*:}"
+          {
+            echo "slot: $SLOT"
+            echo "ssh: ssh -p $PORT root@$HOST"
+            echo "host: $HOST"
+            echo "port: $PORT"
+            echo "user: root"
+            echo "password: $PASS"
+            echo "run_id: ${GITHUB_RUN_ID}"
+            echo "cpu: $(nproc) vcpu"
+            echo "mem: $(free -h | awk '/Mem:/{print $2}')"
+            echo "disk: $(df -h / | awk 'NR==2{print $2}')"
+            echo "os: $(lsb_release -ds 2>/dev/null || true)"
+            echo "expires: ~60 min (pinggy free)"
+            echo "started_utc: $(date -u +%FT%TZ)"
+          } > ssh.txt
+          cat ssh.txt
+          git config user.name "actions-runner"
+          git config user.email "actions-runner@users.noreply.github.com"
+          git checkout -B "ssh-status-$SLOT"
+          git add ssh.txt
+          git commit -qm "ssh status $SLOT"
+          git push -f origin "ssh-status-$SLOT"
+      - name: Keep alive
+        run: |
+          while true; do
+            pgrep -f 'tcp@free.pinggy.io' >/dev/null || { echo "pinggy died"; exit 1; }
+            sleep 60
+          done
